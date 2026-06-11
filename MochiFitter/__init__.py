@@ -34,6 +34,8 @@ for module in ["scipy"]:
         print(f"成功: {module} がインポートされました")
     except ImportError:
         print("import error", module)
+        import traceback
+        traceback.print_exc()
 
 # アドオンのディレクトリパスを取得
 addon_dir = os.path.dirname(__file__)
@@ -65,6 +67,10 @@ def register():
         print(f"MochiFitter アドオンの登録中にエラーが発生しました: {e}")
         import traceback
         traceback.print_exc()
+    
+    #from . import localizationMF
+    #from localizationMF import getText
+    from .localizationMF import getText
 
 def unregister():
     """アドオンの登録を解除する"""

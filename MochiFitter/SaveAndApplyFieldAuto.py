@@ -15,6 +15,7 @@ import traceback
 import shutil
 from typing import Dict, Optional, Tuple, Set
 from bpy_extras.io_utils import ExportHelper
+from .localizationMF import getText
 
 # scipyのインポートを条件付きで行う
 try:
@@ -2253,20 +2254,20 @@ def create_field_object_from_data(field_data_path, target_step=1, object_name="F
 def register_properties():
     bpy.types.Scene.rbf_source_obj = bpy.props.PointerProperty(
         name="Source Mesh",
-        description="ソースメッシュオブジェクト",
+        description=getText("ソースメッシュオブジェクト"),
         type=bpy.types.Object,
         poll=lambda self, obj: obj.type == 'MESH'
     )
     
     bpy.types.Scene.rbf_source_shape_key = bpy.props.StringProperty(
         name="Source Shape Key",
-        description="ソースオブジェクトのシェイプキー"
+        description=getText("ソースオブジェクトのシェイプキー")
     )
     
     # シェイプキーの値の範囲を指定するプロパティ
     bpy.types.Scene.rbf_shape_key_start_value = bpy.props.FloatProperty(
         name="Shape Key Start Value",
-        description="シェイプキーの開始値",
+        description=getText("シェイプキーの開始値"),
         default=0.0,
         min=0.0,
         max=1.0,
@@ -2275,7 +2276,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_shape_key_end_value = bpy.props.FloatProperty(
         name="Shape Key End Value", 
-        description="シェイプキーの終了値",
+        description=getText("シェイプキーの終了値"),
         default=1.0,
         min=0.0,
         max=1.0,
@@ -2284,32 +2285,32 @@ def register_properties():
     
     bpy.types.Scene.rbf_selected_only = bpy.props.BoolProperty(
         name="Selected Vertices Only",
-        description="選択された頂点のみを制御点として使用",
+        description=getText("選択された頂点のみを制御点として使用"),
         default=False
     )
     
     bpy.types.Scene.rbf_save_shape_key_mode = bpy.props.BoolProperty(
         name="Save Self Shape Key Transform",
-        description="ソースアバター自身のシェイプキー変形を保存する（通常と逆の両方）",
+        description=getText("ソースアバター自身のシェイプキー変形を保存する（通常と逆の両方）"),
         default=False
     )
     
     bpy.types.Scene.rbf_keep_first_field = bpy.props.BoolProperty(
         name="Keep First Field for Debug",
-        description="デバッグ用に最初の変形フィールドを削除せずに残す",
+        description=getText("デバッグ用に最初の変形フィールドを削除せずに残す"),
         default=False
     )
     
     bpy.types.Scene.rbf_epsilon = bpy.props.FloatProperty(
         name="Epsilon",
-        description="RBFパラメータ（0以下の場合は自動計算）",
+        description=getText("RBFパラメータ（0以下の場合は自動計算）"),
         default=0.00001,
         precision=6
     )
     
     bpy.types.Scene.rbf_num_steps = bpy.props.IntProperty(
         name="Number of Steps",
-        description="変形を分割するステップ数",
+        description=getText("変形を分割するステップ数"),
         min=1,
         default=1
     )
@@ -2317,27 +2318,27 @@ def register_properties():
     # アバター名プロパティを追加
     bpy.types.Scene.rbf_source_avatar_name = bpy.props.StringProperty(
         name="Source Avatar Name",
-        description="変換元のアバター名",
+        description=getText("変換元のアバター名"),
         default=""
     )
     
     bpy.types.Scene.rbf_target_avatar_name = bpy.props.StringProperty(
         name="Target Avatar Name",
-        description="変換先のアバター名",
+        description=getText("変換先のアバター名"),
         default=""
     )
     
     # アバターデータファイルのプロパティを追加
     bpy.types.Scene.rbf_source_avatar_data_file = bpy.props.StringProperty(
         name="Source Avatar Data",
-        description="変換元のアバターデータファイル",
+        description=getText("変換元のアバターデータファイル"),
         default="avatar_data_source.json",
         subtype='FILE_PATH'
     )
     
     bpy.types.Scene.rbf_target_avatar_data_file = bpy.props.StringProperty(
         name="Target Avatar Data",
-        description="変換先のアバターデータファイル",
+        description=getText("変換先のアバターデータファイル"),
         default="avatar_data_target.json",
         subtype='FILE_PATH'
     )
@@ -2345,13 +2346,13 @@ def register_properties():
     # 法線制御点のプロパティ
     bpy.types.Scene.rbf_add_normal_control_points = bpy.props.BoolProperty(
         name="Add Normal Control Points",
-        description="制御点の法線方向に追加制御点を配置する",
+        description=getText("制御点の法線方向に追加制御点を配置する"),
         default=False
     )
     
     bpy.types.Scene.rbf_normal_distance = bpy.props.FloatProperty(
         name="Normal Distance",
-        description="法線方向への距離（ワールド座標系、負の値で内側、正の値で外側）",
+        description=getText("法線方向への距離（ワールド座標系、負の値で内側、正の値で外側）"),
         default=-0.0002,
         min=-0.005,
         max=0.005,
@@ -2361,20 +2362,20 @@ def register_properties():
     # Xミラープロパティ
     bpy.types.Scene.rbf_enable_x_mirror = bpy.props.BoolProperty(
         name="Enable X Mirror",
-        description="X軸ミラーリングを有効にする（X座標が0以上のデータのみ保存し、読み込み時に自動でミラー）",
+        description=getText("X軸ミラーリングを有効にする（X座標が0以上のデータのみ保存し、読み込み時に自動でミラー）"),
         default=True
     )
     
     bpy.types.Scene.rbf_apply_shape_key_name = bpy.props.StringProperty(
         name="Apply Shape Key Name",
-        description="適用するシェイプキーの名前",
+        description=getText("適用するシェイプキーの名前"),
         default="RBF_Deform"
     )
     
     # Deformation Fieldパラメータ
     bpy.types.Scene.rbf_base_grid_spacing = bpy.props.FloatProperty(
         name="Base Grid Spacing",
-        description="基本グリッドの間隔（メートル単位）",
+        description=getText("基本グリッドの間隔（メートル単位）"),
         default=0.00250,
         min=0.0001,
         max=0.1,
@@ -2383,7 +2384,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_surface_distance = bpy.props.FloatProperty(
         name="Surface Distance",
-        description="ターゲットメッシュ表面からの最大距離",
+        description=getText("ターゲットメッシュ表面からの最大距離"),
         default=2.0,
         min=0.1,
         max=10.0,
@@ -2392,7 +2393,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_max_distance = bpy.props.FloatProperty(
         name="Max Distance",
-        description="最大ウェイト距離",
+        description=getText("最大ウェイト距離"),
         default=0.2,
         min=0.001,
         max=1.0,
@@ -2401,7 +2402,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_min_distance = bpy.props.FloatProperty(
         name="Min Distance",
-        description="最小ウェイト距離",
+        description=getText("最小ウェイト距離"),
         default=0.005,
         min=0.0001,
         max=0.1,
@@ -2410,7 +2411,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_density_falloff = bpy.props.FloatProperty(
         name="Density Falloff",
-        description="密度減衰率（値を大きくすると段階が早く変化）",
+        description=getText("密度減衰率（値を大きくすると段階が早く変化）"),
         default=4.0,
         min=1.0,
         max=10.0,
@@ -2419,7 +2420,7 @@ def register_properties():
     
     bpy.types.Scene.rbf_bbox_scale_factor = bpy.props.FloatProperty(
         name="BBox Scale Factor",
-        description="Bounding Boxのスケール倍率",
+        description=getText("Bounding Boxのスケール倍率"),
         default=1.5,
         min=1.0,
         max=5.0,
@@ -2429,34 +2430,34 @@ def register_properties():
     # ポーズ関連のプロパティ
     bpy.types.Scene.rbf_pose_invert = bpy.props.BoolProperty(
         name="Invert Pose",
-        description="ポーズを逆変換で適用するかどうか",
+        description=getText("ポーズを逆変換で適用するかどうか"),
         default=False
     )
     
     # デバッグ用プロパティ
     bpy.types.Scene.rbf_show_debug_info = bpy.props.BoolProperty(
         name="Show Debug Info",
-        description="デバッグ情報を表示する",
+        description=getText("デバッグ情報を表示する"),
         default=False
     )
     
     # フィールド可視化用プロパティ
     bpy.types.Scene.rbf_field_step = bpy.props.IntProperty(
         name="Field Step",
-        description="可視化するフィールドのステップ数",
+        description=getText("可視化するフィールドのステップ数"),
         min=1,
         default=1
     )
     
     bpy.types.Scene.rbf_field_use_inverse = bpy.props.BoolProperty(
         name="Use Inverse Data",
-        description="逆変換データを使用する",
+        description=getText("逆変換データを使用する"),
         default=False
     )
     
     bpy.types.Scene.rbf_field_object_name = bpy.props.StringProperty(
         name="Field Object Name",
-        description="作成するフィールドオブジェクトの名前",
+        description=getText("作成するフィールドオブジェクトの名前"),
         default="FieldVisualization"
     )
 
@@ -2494,7 +2495,7 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         
         # アバター名設定セクション
         box = layout.box()
-        box.label(text="アバター設定", icon='ARMATURE_DATA')
+        box.label(text=getText("アバター設定"), icon='ARMATURE_DATA')
         
         row = box.row()
         row.prop(scene, "rbf_source_avatar_name")
@@ -2504,13 +2505,13 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         
         # アバターデータファイル設定
         col = box.column(align=True)
-        col.label(text="アバターデータファイル:")
+        col.label(text=getText("アバターデータファイル:"))
         col.prop(scene, "rbf_source_avatar_data_file", text="Source")
         col.prop(scene, "rbf_target_avatar_data_file", text="Target")
         
         # アバター設定入れ替えボタン
         row = box.row()
-        row.operator("object.swap_avatar_settings", text="ソース⇄ターゲット入れ替え", icon='ARROW_LEFTRIGHT')
+        row.operator("object.swap_avatar_settings", text=getText("ソース⇄ターゲット入れ替え"), icon='ARROW_LEFTRIGHT')
 
         # ソースオブジェクトの選択
         row = box.row()
@@ -2523,17 +2524,17 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
                               scene.rbf_source_avatar_data_file)
         if humanoid_bone_ready:
             row.operator("object.set_humanoid_bone_inherit_scale", 
-                        text="Humanoidボーン Inherit Scale → Average", 
+                        text=getText("Humanoidボーン Inherit Scale → Average"), 
                         icon='BONE_DATA')
         else:
             if not context.active_object or context.active_object.type != 'ARMATURE':
-                row.label(text="Armatureオブジェクトを選択してください", icon='ERROR')
+                row.label(text=getText("Armatureオブジェクトを選択してください"), icon='ERROR')
             elif not scene.rbf_source_avatar_data_file:
-                row.label(text="ソースアバターデータファイルを設定してください", icon='ERROR')
+                row.label(text=getText("ソースアバターデータファイルを設定してください"), icon='ERROR')
         
         # ベースポーズ差分セクション
         box = layout.box()
-        box.label(text="ベースポーズ差分", icon='ARMATURE_DATA')
+        box.label(text=getText("ベースポーズ差分"), icon='ARMATURE_DATA')
         
         # ベースポーズ保存ボタン
         row = box.row()
@@ -2544,18 +2545,18 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
             if scene.rbf_source_avatar_data_file:
                 base_pose_save_ready = True
                 base_pose_filename = f"pose_basis_{scene.rbf_source_avatar_name}.json"
-                row.operator("object.save_base_pose_diff", text=f"ベースポーズを保存", icon='EXPORT')
+                row.operator("object.save_base_pose_diff", text=getText(f"ベースポーズを保存"), icon='EXPORT')
                 row = box.row()
-                row.label(text=f"保存先: {base_pose_filename}", icon='FILE')
+                row.label(text=getText("保存先: {base_pose_filename}").format(base_pose_filename=base_pose_filename), icon='FILE')
             else:
-                row.label(text="ソースアバターデータファイルを指定", icon='ERROR')
+                row.label(text=getText("ソースアバターデータファイルを指定"), icon='ERROR')
         else:
             if not scene.rbf_source_avatar_name:
-                row.label(text="ソースアバター名を設定", icon='ERROR')
+                row.label(text=getText("ソースアバター名を設定"), icon='ERROR')
             elif not context.active_object or context.active_object.type != 'ARMATURE':
-                row.label(text="Armatureオブジェクトを選択してください", icon='ERROR')
+                row.label(text=getText("Armatureオブジェクトを選択してください"), icon='ERROR')
             else:
-                row.label(text="設定を完了してください", icon='ERROR')
+                row.label(text=getText("設定を完了してください"), icon='ERROR')
         
         # ベースポーズ適用セクション
         row = box.row()
@@ -2564,16 +2565,16 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         row = box.row()
         base_pose_apply_ready = armature_available and scene.rbf_source_avatar_data_file
         if base_pose_apply_ready:
-            row.operator("object.apply_base_pose_diff", text="ベースポーズを適用", icon='IMPORT')
+            row.operator("object.apply_base_pose_diff", text=getText("ベースポーズを適用"), icon='IMPORT')
         else:
             if armature_available:
-                row.label(text="アバターデータファイルを指定", icon='ERROR')
+                row.label(text=getText("アバターデータファイルを指定"), icon='ERROR')
             else:
-                row.label(text="設定を完了してください", icon='ERROR')
+                row.label(text=getText("設定を完了してください"), icon='ERROR')
 
         # ポーズ差分セクション
         box = layout.box()
-        box.label(text="ポーズ差分", icon='POSE_HLT')
+        box.label(text=getText("ポーズ差分"), icon='POSE_HLT')
         
         # ポーズ保存ボタン
         row = box.row()
@@ -2584,18 +2585,18 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
             if scene.rbf_source_avatar_data_file:
                 pose_save_ready = True
                 pose_filename = f"posediff_{scene.rbf_source_avatar_name}_to_{scene.rbf_target_avatar_name}.json"
-                row.operator("object.save_pose_diff", text=f"ポーズを保存", icon='EXPORT')
+                row.operator("object.save_pose_diff", text=getText(f"ポーズを保存"), icon='EXPORT')
                 row = box.row()
-                row.label(text=f"保存先: {pose_filename}", icon='FILE')
+                row.label(text=getText("保存先: {pose_filename}").format(pose_filename=pose_filename), icon='FILE')
             else:
-                row.label(text="ソースアバターデータファイルを指定", icon='ERROR')
+                row.label(text=getText("ソースアバターデータファイルを指定"), icon='ERROR')
         else:
             if not scene.rbf_source_avatar_name or not scene.rbf_target_avatar_name:
-                row.label(text="アバター名を設定してください", icon='ERROR')
+                row.label(text=getText("アバター名を設定してください"), icon='ERROR')
             elif not context.active_object or context.active_object.type != 'ARMATURE':
-                row.label(text="Armatureオブジェクトを選択してください", icon='ERROR')
+                row.label(text=getText("Armatureオブジェクトを選択してください"), icon='ERROR')
             else:
-                row.label(text="設定を完了してください", icon='ERROR')
+                row.label(text=getText("設定を完了してください"), icon='ERROR')
         
         # ポーズ適用セクション
         row = box.row()
@@ -2604,46 +2605,46 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         row = box.row()
         pose_apply_ready = pose_armature_available and scene.rbf_target_avatar_data_file
         if pose_apply_ready:
-            row.operator("object.apply_pose_diff", text="ポーズを適用", icon='IMPORT')
+            row.operator("object.apply_pose_diff", text=getText("ポーズを適用"), icon='IMPORT')
         else:
             if pose_armature_available:
-                row.label(text="ターゲットアバターデータファイルを指定", icon='ERROR')
+                row.label(text=getText("ターゲットアバターデータファイルを指定"), icon='ERROR')
             else:
-                row.label(text="設定を完了してください", icon='ERROR')
+                row.label(text=getText("設定を完了してください"), icon='ERROR')
         
         # 区切り線
         layout.separator()
         
         # UIの描画
         box = layout.box()
-        box.label(text="変形フィールド設定", icon='MESH_DATA')
+        box.label(text=getText("変形フィールド設定"), icon='MESH_DATA')
         
         # ソースオブジェクトが選択されていればシェイプキーのドロップダウンを表示
         if scene.rbf_source_obj and scene.rbf_source_obj.data.shape_keys:
             row = box.row()
-            row.label(text="シェイプキー:")
+            row.label(text=getText("シェイプキー:"))
             
             # シェイプキー選択用のドロップダウン
             row = box.row()
             shape_keys = [key.name for key in scene.rbf_source_obj.data.shape_keys.key_blocks if key.name != "Basis"]
             if shape_keys:
-                op = row.operator("object.select_rbf_shape_key", text=scene.rbf_source_shape_key if scene.rbf_source_shape_key else "シェイプキーを選択")
+                op = row.operator("object.select_rbf_shape_key", text=scene.rbf_source_shape_key if scene.rbf_source_shape_key else getText("シェイプキーを選択"))
             else:
-                row.label(text="有効なシェイプキーがありません")
+                row.label(text=getText("有効なシェイプキーがありません"))
         elif scene.rbf_source_obj:
-            box.label(text="ソースオブジェクトにシェイプキーがありません", icon='ERROR')
+            box.label(text=getText("ソースオブジェクトにシェイプキーがありません"), icon='ERROR')
         
         # シェイプキーの値の範囲設定
         if scene.rbf_source_obj and scene.rbf_source_obj.data.shape_keys and scene.rbf_source_shape_key:
             col = box.column(align=True)
-            col.label(text="シェイプキー値の範囲:")
+            col.label(text=getText("シェイプキー値の範囲:"))
             row = col.row(align=True)
-            row.prop(scene, "rbf_shape_key_start_value", text="開始値")
-            row.prop(scene, "rbf_shape_key_end_value", text="終了値")
+            row.prop(scene, "rbf_shape_key_start_value", text=getText("開始値"))
+            row.prop(scene, "rbf_shape_key_end_value", text=getText("終了値"))
             
             # 範囲の妥当性チェック
             if scene.rbf_shape_key_start_value == scene.rbf_shape_key_end_value:
-                col.label(text="開始値と終了値は異なる値を設定してください", icon='ERROR')
+                col.label(text=getText("開始値と終了値は異なる値を設定してください"), icon='ERROR')
         
         # シェイプキー変形保存オプション
         col = box.column(align=True)
@@ -2654,7 +2655,7 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         col.prop(scene, "rbf_keep_first_field")
         
         col = box.column(align=True)
-        col.label(text="RBF変形設定:")
+        col.label(text=getText("RBF変形設定:"))
         # Epsilonの設定
         col.prop(scene, "rbf_epsilon")
         # ステップ数の設定
@@ -2662,7 +2663,7 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         
         # 法線制御点設定
         col = box.column(align=True)
-        col.label(text="法線制御点設定:")
+        col.label(text=getText("法線制御点設定:"))
         col.prop(scene, "rbf_add_normal_control_points")
         if scene.rbf_add_normal_control_points:
             col.prop(scene, "rbf_normal_distance")
@@ -2670,13 +2671,13 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         # Deformation Fieldパラメータセクション
         # 基本パラメータ
         col = box.column(align=True)
-        col.label(text="グリッド設定:")
+        col.label(text=getText("グリッド設定:"))
         col.prop(scene, "rbf_base_grid_spacing")
         col.prop(scene, "rbf_bbox_scale_factor")
         
         # 距離パラメータ
         col = box.column(align=True)
-        col.label(text="距離減衰設定:")
+        col.label(text=getText("距離減衰設定:"))
         col.prop(scene, "rbf_surface_distance")
         col.prop(scene, "rbf_max_distance")
         col.prop(scene, "rbf_min_distance")
@@ -2691,15 +2692,15 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         # 警告メッセージがあれば表示
         warning_msg = ""
         if not SCIPY_AVAILABLE:
-            warning_msg = "SciPyが利用できません。NumPy・SciPy再インストールボタンを使用してください"
+            warning_msg = getText("SciPyが利用できません。NumPy・SciPy再インストールボタンを使用してください")
         elif not scene.rbf_source_avatar_name or not scene.rbf_target_avatar_name:
-            warning_msg = "アバター名を設定してください"
+            warning_msg = getText("アバター名を設定してください")
         elif not scene.rbf_source_obj:
-            warning_msg = "ソースオブジェクトを選択してください"
+            warning_msg = getText("ソースオブジェクトを選択してください")
         elif not scene.rbf_source_obj.data.shape_keys:
-            warning_msg = "ソースオブジェクトにシェイプキーがありません"
+            warning_msg = getText("ソースオブジェクトにシェイプキーがありません")
         elif not scene.rbf_source_shape_key:
-            warning_msg = "ソースシェイプキーを選択してください"
+            warning_msg = getText("ソースシェイプキーを選択してください")
         
         if warning_msg:
             box.label(text=warning_msg, icon='ERROR')
@@ -2707,12 +2708,12 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
             # 実行ボタン（従来の方法）
             row = box.row()
             row.scale_y = 1.2
-            op = row.operator("object.create_rbf_deformation", text="変形を保存（シングルスレッド）", icon='MOD_MESHDEFORM')
+            op = row.operator("object.create_rbf_deformation", text=getText("変形を保存（シングルスレッド）"), icon='MOD_MESHDEFORM')
             
             # 一時データエクスポートボタン（新しい方法）
             row = box.row()
             row.scale_y = 1.5
-            op = row.operator("object.export_rbf_temp_data", text="一時データエクスポート＆マルチスレッド処理", icon='PLAY')
+            op = row.operator("object.export_rbf_temp_data", text=getText("一時データエクスポート＆マルチスレッド処理"), icon='PLAY')
             
             # Xミラーチェックボックス
             row = box.row()
@@ -2720,48 +2721,48 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
             
             # 注意書きを追加
             row = box.row()
-            row.label(text="※ rbf_multithread_processor.pyが同じフォルダに必要です", icon='INFO')
+            row.label(text=getText("※ rbf_multithread_processor.pyが同じフォルダに必要です"), icon='INFO')
             
             # 保存先ファイル名を表示
             row = box.row()
             if scene.rbf_save_shape_key_mode:
                 # シェイプキー変形モードの場合（通常と逆の両方を保存）
                 base_filename = f"deformation_{scene.rbf_source_avatar_name}_shape_{scene.rbf_source_shape_key}.npz"
-                row.label(text=f"デフォルト名: {base_filename} + _inv.npz", icon='FILE')
+                row.label(text=getText("デフォルト名: {base_filename} + _inv.npz").format(base_filename=base_filename), icon='FILE')
                 row = box.row()
                 temp_filename = f"temp_rbf_{scene.rbf_source_avatar_name}_shape_{scene.rbf_source_shape_key}.npz"
-                row.label(text=f"一時ファイル: {temp_filename} + _inv.npz", icon='TEMP')
+                row.label(text=getText("一時ファイル: {temp_filename} + _inv.npz").format(temp_filename=temp_filename), icon='TEMP')
             else:
                 # 通常のアバター間変形の場合（通常のみ）
                 field_filename = f"deformation_{scene.rbf_source_avatar_name}_to_{scene.rbf_target_avatar_name}.npz"
-                row.label(text=f"デフォルト名: {field_filename}", icon='FILE')
+                row.label(text=getText("デフォルト名: {field_filename}").format(field_filename=field_filename), icon='FILE')
                 row = box.row()
                 temp_filename = f"temp_rbf_{scene.rbf_source_avatar_name}_to_{scene.rbf_target_avatar_name}.npz"
-                row.label(text=f"一時ファイル: {temp_filename}", icon='TEMP')
+                row.label(text=getText("一時ファイル: {temp_filename}").format(temp_filename=temp_filename), icon='TEMP')
         
         # 区切り線
         layout.separator()
         
         # 保存したフィールドデータの適用セクション
         box = layout.box()
-        box.label(text="保存した変形データを適用", icon='IMPORT')
+        box.label(text=getText("保存した変形データを適用"), icon='IMPORT')
         
         row = box.row()
-        row.prop(scene, "rbf_apply_shape_key_name", text="シェイプキー名")
+        row.prop(scene, "rbf_apply_shape_key_name", text=getText("シェイプキー名"))
         
         # デフォルトの変形データ適用（通常）
         apply_row = box.row(align=True)
-        apply_row.operator("rbf.apply_field_data", text="変形データ適用")
+        apply_row.operator("rbf.apply_field_data", text=getText("変形データ適用"))
         
         # 逆変形データ適用
-        apply_row.operator("rbf.apply_inverse_field_data", text="逆変形データ適用")
+        apply_row.operator("rbf.apply_inverse_field_data", text=getText("逆変形データ適用"))
         
         # 区切り線
         layout.separator()
         
         # フィールド可視化セクション
         box = layout.box()
-        box.label(text="フィールド可視化", icon='MESH_ICOSPHERE')
+        box.label(text=getText("フィールド可視化"), icon='MESH_ICOSPHERE')
         
         col = box.column(align=True)
         col.prop(scene, "rbf_field_step")
@@ -2775,16 +2776,16 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
         # 現在の設定で作成されるファイル名を表示
         warning_msg = ""
         if not scene.rbf_source_avatar_name:
-            warning_msg = "ソースアバター名を設定してください"
+            warning_msg = getText("ソースアバター名を設定してください")
         elif scene.rbf_save_shape_key_mode and not scene.rbf_source_shape_key:
-            warning_msg = "シェイプキー変形モードではシェイプキー名を選択してください"
+            warning_msg = getText("シェイプキー変形モードではシェイプキー名を選択してください")
         elif not scene.rbf_save_shape_key_mode and not scene.rbf_target_avatar_name:
-            warning_msg = "アバター間変形モードではターゲットアバター名を設定してください"
+            warning_msg = getText("アバター間変形モードではターゲットアバター名を設定してください")
         
         if warning_msg:
             box.label(text=warning_msg, icon='ERROR')
         else:
-            field_row.operator("rbf.create_field_visualization", text="フィールドを可視化", icon='MESH_ICOSPHERE')
+            field_row.operator("rbf.create_field_visualization", text=getText("フィールドを可視化"), icon='MESH_ICOSPHERE')
             
             # 対象ファイル名を表示
             row = box.row()
@@ -2793,63 +2794,63 @@ class RBF_PT_DeformationPanel(bpy.types.Panel):
                 target_filename = f"deformation_{scene.rbf_source_avatar_name}_shape_{scene.rbf_source_shape_key}{inverse_suffix}.npz"
             else:
                 target_filename = f"deformation_{scene.rbf_source_avatar_name}_to_{scene.rbf_target_avatar_name}{inverse_suffix}.npz"
-            row.label(text=f"対象: {target_filename}", icon='FILE')
+            row.label(text=getText("対象: {target_filename}").format(target_filename=target_filename), icon='FILE')
             
             row = box.row()
-            direction_text = "逆変換" if scene.rbf_field_use_inverse else "通常変換"
-            row.label(text=f"設定: {direction_text}、ステップ{scene.rbf_field_step}", icon='INFO')
+            direction_text = getText("逆変換") if scene.rbf_field_use_inverse else getText("通常変換")
+            row.label(text=getText("設定: {direction_text}、ステップ{scene.rbf_field_step}").format(direction_text=direction_text, scene=scene), icon='INFO')
         
         # 区切り線
         layout.separator()
         
         # NumPy・SciPy再インストールセクション（常に表示）
         box = layout.box()
-        box.label(text="NumPy・SciPy マルチスレッド対応", icon='LIBRARY_DATA_DIRECT')
+        box.label(text=getText("NumPy・SciPy マルチスレッド対応"), icon='LIBRARY_DATA_DIRECT')
         
         # 現在のnumpyとscipyのバージョンを表示
         col = box.column(align=True)
         try:
             import numpy as np
             numpy_version = np.__version__
-            col.label(text=f"現在のNumPy: {numpy_version}", icon='CHECKMARK')
+            col.label(text=getText("現在のNumPy: {numpy_version}").format(numpy_version=numpy_version), icon='CHECKMARK')
         except ImportError:
-            col.label(text="NumPy が見つかりません", icon='ERROR')
+            col.label(text=getText("NumPy が見つかりません"), icon='ERROR')
         
         try:
             import scipy
             scipy_version = scipy.__version__
-            col.label(text=f"現在のSciPy: {scipy_version}", icon='CHECKMARK')
+            col.label(text=getText("現在のSciPy: {scipy_version}").format(scipy_version=scipy_version), icon='CHECKMARK')
         except ImportError:
-            col.label(text="SciPy が見つかりません（新規インストールされます）", icon='INFO')
+            col.label(text=getText("SciPy が見つかりません（新規インストールされます）"), icon='INFO')
         
         row = col.row()
         row.scale_y = 1.2
-        row.operator("rbf.reinstall_numpy_scipy_multithreaded", text="NumPy・SciPy マルチスレッド版 再インストール", icon='FILE_REFRESH')
+        row.operator("rbf.reinstall_numpy_scipy_multithreaded", text=getText("NumPy・SciPy マルチスレッド版 再インストール"), icon='FILE_REFRESH')
         
         # 区切り線
         layout.separator()
         
         # デバッグセクション
         box = layout.box()
-        box.label(text="デバッグ・トラブルシューティング", icon='CONSOLE')
+        box.label(text=getText("デバッグ・トラブルシューティング"), icon='CONSOLE')
         
         row = box.row()
         row.prop(scene, "rbf_show_debug_info")
         
         if scene.rbf_show_debug_info:
             col = box.column(align=True)
-            col.label(text="Pythonパス診断:", icon='INFO')
+            col.label(text=getText("Pythonパス診断:"), icon='INFO')
             
             row = col.row(align=True)
-            row.operator("rbf.debug_show_python_paths", text="パス情報表示")
-            row.operator("rbf.debug_test_external_python", text="外部Python テスト")
+            row.operator("rbf.debug_show_python_paths", text=getText("パス情報表示"))
+            row.operator("rbf.debug_test_external_python", text=getText("外部Python テスト"))
             
             col.separator()
-            col.label(text="トラブルシューティング:")
-            col.label(text="• importエラーが出る場合は上記テストを実行")
-            col.label(text="• パス情報をコンソールで確認")
-            col.label(text="• rbf_multithread_processor.pyを同じフォルダに配置")
-            col.label(text="• NumPy・SciPy再インストールでマルチスレッド対応版を利用")
+            col.label(text=getText("トラブルシューティング:"))
+            col.label(text=getText("• importエラーが出る場合は上記テストを実行"))
+            col.label(text=getText("• パス情報をコンソールで確認"))
+            col.label(text=getText("• rbf_multithread_processor.pyを同じフォルダに配置"))
+            col.label(text=getText("• NumPy・SciPy再インストールでマルチスレッド対応版を利用"))
 
 
 # シェイプキー選択用のオペレーター
